@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — ЛР №6{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+  <h2>{{ title }}</h2>
+  <p class="muted">Операция будет выполнена напрямую в справочнике 1С через OData.</p>
+  {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="{{ action }}">
+    <label for="name">Наименование <span aria-hidden="true">*</span></label>
+    <input id="name" name="name" type="text" value="{{ name }}" maxlength="{{ max_name_length }}" required autofocus autocomplete="off">
+    {% if version is defined %}<input type="hidden" name="version" value="{{ version }}">{% endif %}
+    <p class="hint">Обязательное поле, не более {{ max_name_length }} символов.</p>
+    <div class="form-actions">
+      <button class="button primary" type="submit">{{ button }}</button>
+      <a class="button" href="/">Отмена</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

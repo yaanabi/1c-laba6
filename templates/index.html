@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Номенклатура — ЛР №6{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <div>
+    <h2>Номенклатура</h2>
+    <p class="muted">Справочник стд_Номенклатура</p>
+  </div>
+  <a class="button primary" href="/items/new">+ Добавить товар</a>
+</section>
+{% if message %}<div class="notice success" role="status">{{ message }}</div>{% endif %}
+{% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+<section class="panel">
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Код</th><th>Наименование</th><th>Артикул</th><th>Ед. изм.</th><th>Доступен для HTTP</th><th>Действия</th></tr></thead>
+      <tbody>
+      {% for item in items %}
+        <tr>
+          <td class="mono">{{ item.get('Code', '—') }}</td>
+          <td class="main-cell">{{ item.get('Description', '') }}</td>
+          <td>{{ item.get('Артикул', '—') or '—' }}</td>
+          <td>{{ item.get('ЕдиницаИзмерения', '—') or '—' }}</td>
+          <td>{% if item.get('стд_ДоступенДляHTTP') == true %}Да{% elif item.get('стд_ДоступенДляHTTP') == false %}Нет{% else %}—{% endif %}</td>
+          <td>
+            <div class="actions">
+              <a class="button small" href="/items/{{ item.get('Ref_Key') }}/edit">Изменить</a>
+              <form method="post" action="/items/{{ item.get('Ref_Key') }}/delete" onsubmit="return confirm('Удалить выбранный товар из 1С без возможности восстановления?');">
+                <input type="hidden" name="version" value="{{ item.get('DataVersion', '') }}">
+                <button class="button small danger" type="submit">Удалить</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="empty">Товары не найдены.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
